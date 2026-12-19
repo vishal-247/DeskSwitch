@@ -1,0 +1,11 @@
+# Build outputs
+DeskSwitch.exe
+*.pdb
+*.tmp
+bin/
+obj/
+
+# Visual Studio / Editor files
+.vs/
+*.user
+*.suo
