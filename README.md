@@ -5,6 +5,7 @@ A lightweight Windows system-tray utility that lets you switch virtual desktops 
 ## Features
 
 - **Natural / Swipe gesture (default)**: Drag **left** to switch to the right desktop, drag **right** to switch to the left desktop (can be switched to directional mode in Settings).
+- **Vertical gestures (enabled by default)**: Drag **up** to open **Task View** (`Win + Tab`), drag **down** to **Show Desktop** (`Win + D`). Can be toggled off in Settings.
 - **Normal middle-click preserved**: Quick middle-clicks (opening/closing browser tabs, taskbar new window, etc.) still work normally.
 - **Drag threshold**: Configurable horizontal distance (`20–300 px`, default `80 px`).
 - **System tray icon**: Shows active (blue) or paused (gray) status with quick **Enabled** toggle, **Settings...**, and **Exit**.

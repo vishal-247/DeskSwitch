@@ -14,12 +14,14 @@ namespace DeskSwitch
         public bool Enabled { get; set; }
         public int DragThresholdPx { get; set; }
         public bool NaturalDirection { get; set; }
+        public bool EnableVerticalGestures { get; set; }
 
         public AppSettings()
         {
             Enabled = true;
             DragThresholdPx = DefaultThresholdPx;
             NaturalDirection = true;
+            EnableVerticalGestures = true;
         }
 
         public AppSettings Clone()
@@ -28,6 +30,7 @@ namespace DeskSwitch
             copy.Enabled = this.Enabled;
             copy.DragThresholdPx = this.DragThresholdPx;
             copy.NaturalDirection = this.NaturalDirection;
+            copy.EnableVerticalGestures = this.EnableVerticalGestures;
             return copy;
         }
 

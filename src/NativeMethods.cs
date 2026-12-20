@@ -24,8 +24,10 @@ namespace DeskSwitch
 
         public const ushort VK_LCONTROL = 0xA2;
         public const ushort VK_LWIN = 0x5B;
+        public const ushort VK_TAB = 0x09;
         public const ushort VK_LEFT = 0x25;
         public const ushort VK_RIGHT = 0x27;
+        public const ushort VK_D = 0x44;
 
         public static readonly IntPtr SYNTHETIC_EXTRA_INFO = new IntPtr(0x44534B53); // "DSKS"
 

@@ -11,6 +11,7 @@ namespace DeskSwitch
         private NumericUpDown _thresholdNumeric;
         private RadioButton _naturalRadio;
         private RadioButton _directionalRadio;
+        private CheckBox _verticalCheckBox;
         private Button _resetButton;
         private Button _saveButton;
         private Button _cancelButton;
@@ -37,7 +38,7 @@ namespace DeskSwitch
             AutoScaleMode = AutoScaleMode.Font;
             Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
             BackColor = Color.FromArgb(248, 249, 251);
-            ClientSize = new Size(470, 376);
+            ClientSize = new Size(470, 456);
 
             _windowIcon = IconFactory.CreateTrayIcon(true);
             Icon = _windowIcon;
@@ -160,17 +161,40 @@ namespace DeskSwitch
             directionGroup.Controls.Add(_directionalRadio);
             directionGroup.Controls.Add(directionalDesc);
 
+            // Vertical gestures group
+            GroupBox verticalGroup = new GroupBox();
+            verticalGroup.Text = "Vertical Gestures";
+            verticalGroup.ForeColor = Color.FromArgb(40, 46, 56);
+            verticalGroup.Location = new Point(20, 324);
+            verticalGroup.Size = new Size(430, 72);
+
+            _verticalCheckBox = new CheckBox();
+            _verticalCheckBox.Text = "Enable up/down middle-button gestures";
+            _verticalCheckBox.Font = new Font("Segoe UI", 9.0f, FontStyle.Bold);
+            _verticalCheckBox.Location = new Point(14, 22);
+            _verticalCheckBox.AutoSize = true;
+
+            Label verticalDesc = new Label();
+            verticalDesc.Text = "Drag up \u2192 Task View (Win + Tab), drag down \u2192 Show Desktop (Win + D)";
+            verticalDesc.Font = new Font("Segoe UI", 8.25f, FontStyle.Regular);
+            verticalDesc.ForeColor = Color.FromArgb(105, 112, 124);
+            verticalDesc.Location = new Point(32, 44);
+            verticalDesc.AutoSize = true;
+
+            verticalGroup.Controls.Add(_verticalCheckBox);
+            verticalGroup.Controls.Add(verticalDesc);
+
             // Footer buttons
             _resetButton = new Button();
             _resetButton.Text = "Reset Defaults";
-            _resetButton.Location = new Point(20, 329);
+            _resetButton.Location = new Point(20, 410);
             _resetButton.Size = new Size(108, 30);
             _resetButton.UseVisualStyleBackColor = true;
             _resetButton.Click += OnResetClick;
 
             _saveButton = new Button();
             _saveButton.Text = "Save";
-            _saveButton.Location = new Point(280, 329);
+            _saveButton.Location = new Point(280, 410);
             _saveButton.Size = new Size(80, 30);
             _saveButton.BackColor = Color.FromArgb(0, 120, 212);
             _saveButton.ForeColor = Color.White;
@@ -181,7 +205,7 @@ namespace DeskSwitch
             _cancelButton = new Button();
             _cancelButton.Text = "Cancel";
             _cancelButton.DialogResult = DialogResult.Cancel;
-            _cancelButton.Location = new Point(370, 329);
+            _cancelButton.Location = new Point(370, 410);
             _cancelButton.Size = new Size(80, 30);
             _cancelButton.UseVisualStyleBackColor = true;
 
@@ -192,6 +216,7 @@ namespace DeskSwitch
             Controls.Add(_enabledCheckBox);
             Controls.Add(thresholdGroup);
             Controls.Add(directionGroup);
+            Controls.Add(verticalGroup);
             Controls.Add(_resetButton);
             Controls.Add(_saveButton);
             Controls.Add(_cancelButton);
@@ -205,6 +230,7 @@ namespace DeskSwitch
                 _naturalRadio.Checked = true;
             else
                 _directionalRadio.Checked = true;
+            _verticalCheckBox.Checked = settings.EnableVerticalGestures;
         }
 
         private void SetThresholdValue(int value)
@@ -245,6 +271,7 @@ namespace DeskSwitch
             ResultSettings.Enabled = _enabledCheckBox.Checked;
             ResultSettings.DragThresholdPx = (int)_thresholdNumeric.Value;
             ResultSettings.NaturalDirection = _naturalRadio.Checked;
+            ResultSettings.EnableVerticalGestures = _verticalCheckBox.Checked;
             ResultSettings.Clamp();
 
             DialogResult = DialogResult.OK;

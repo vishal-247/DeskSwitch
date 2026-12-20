@@ -101,6 +101,7 @@ namespace DeskSwitch
                         _settings.Enabled = form.ResultSettings.Enabled;
                         _settings.DragThresholdPx = form.ResultSettings.DragThresholdPx;
                         _settings.NaturalDirection = form.ResultSettings.NaturalDirection;
+                        _settings.EnableVerticalGestures = form.ResultSettings.EnableVerticalGestures;
                         _settings.Clamp();
 
                         _mouseHook.ApplySettings(_settings);

@@ -17,6 +17,7 @@ namespace DeskSwitch
         private volatile bool _enabled = true;
         private volatile int _thresholdPx = AppSettings.DefaultThresholdPx;
         private volatile bool _naturalDirection = true;
+        private volatile bool _verticalGesturesEnabled = true;
 
         private bool _middleDown;
         private int _startX;
@@ -40,6 +41,7 @@ namespace DeskSwitch
             bool wasEnabled = _enabled;
             _thresholdPx = settings.DragThresholdPx;
             _naturalDirection = settings.NaturalDirection;
+            _verticalGesturesEnabled = settings.EnableVerticalGestures;
             _enabled = settings.Enabled;
 
             if (wasEnabled && !_enabled)
@@ -135,7 +137,21 @@ namespace DeskSwitch
                                 }
                                 else if (absDy >= threshold && absDy > absDx)
                                 {
-                                    _verticalCancelled = true;
+                                    if (_verticalGesturesEnabled)
+                                    {
+                                        _gestureTriggered = true;
+                                        int now = Environment.TickCount;
+                                        if (unchecked(now - _lastSwitchTick) >= CooldownMs)
+                                        {
+                                            _lastSwitchTick = now;
+                                            bool draggedUp = dy < 0;
+                                            DispatchVerticalGesture(draggedUp);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        _verticalCancelled = true;
+                                    }
                                 }
                             }
                         }
@@ -174,6 +190,22 @@ namespace DeskSwitch
                 _uiContext.Post(callback, goRight);
             else
                 callback(goRight);
+        }
+
+        private void DispatchVerticalGesture(bool draggedUp)
+        {
+            SendOrPostCallback callback = delegate(object state)
+            {
+                if ((bool)state)
+                    DesktopSwitcher.OpenTaskView();
+                else
+                    DesktopSwitcher.ShowDesktop();
+            };
+
+            if (_uiContext != null)
+                _uiContext.Post(callback, draggedUp);
+            else
+                callback(draggedUp);
         }
 
         private void DispatchReplayMiddleClick()
